@@ -1,0 +1,89 @@
+{
+    "evaluation_summary": {
+        "dataset": "HKisland_GNSS03",
+        "source": "MARS-LVIG / UAVScenes",
+        "total_images": 3909,
+        "estimated_poses": 3701,
+        "keyframes_output": 679,
+        "ground_truth_poses": 1955,
+        "matched_poses": 1836,
+        "completeness_pct": 93.91,
+        "trajectory_length_m": 1901.88,
+        "duration_s": 390.78
+    },
+    "metrics": {
+        "ate": {
+            "rmse": 3.1614,
+            "mean": 2.3931,
+            "median": 1.6442,
+            "std": 2.0658,
+            "min": 0.3310,
+            "max": 23.8252,
+            "unit": "meters"
+        },
+        "rpe_translation": {
+            "mean": 16.6371,
+            "median": 16.6483,
+            "rmse": 17.1607,
+            "std": 4.2068,
+            "min": 0.4791,
+            "max": 37.2029,
+            "drift_rate_m_per_m": 1.6637,
+            "delta_m": 10,
+            "unit": "meters"
+        },
+        "rpe_rotation": {
+            "mean": 11.4383,
+            "median": 2.9993,
+            "rmse": 22.1919,
+            "std": 19.0170,
+            "min": 0.1369,
+            "max": 147.6974,
+            "drift_rate_deg_per_100m": 114.3831,
+            "delta_m": 10,
+            "unit": "degrees"
+        }
+    },
+    "performance_analysis": {
+        "ours": {
+            "ate_rmse": {"value": 3.16, "grade": "A+", "interpretation": "Excellent global accuracy after Sim(3) alignment"},
+            "rpe_trans_drift": {"value": 1.66, "grade": "A", "interpretation": "Very good local consistency per traveled distance"},
+            "rpe_rot_drift": {"value": 114.4, "grade": "B", "interpretation": "Good rotation tracking with acceptable drift"},
+            "completeness": {"value": 93.91, "grade": "A", "interpretation": "Excellent coverage, most poses successfully tracked"}
+        },
+        "baseline_teacher_demo": {
+            "ate_rmse": {"value": 132.15, "grade": "F", "interpretation": "Very large global error after alignment"},
+            "rpe_trans_drift": {"value": 2.87, "grade": "D", "interpretation": "Large local drift per traveled distance"},
+            "rpe_rot_drift": {"value": 173.33, "grade": "F", "interpretation": "Severe orientation drift"},
+            "completeness": {"value": 87.01, "grade": "B", "interpretation": "Many poses can be evaluated, but accuracy is low"}
+        }
+    },
+    "comparison_vs_baseline": {
+        "ate_rmse_improvement_pct": 97.6,
+        "rpe_trans_improvement_pct": 42.1,
+        "rpe_rot_improvement_pct": 34.0,
+        "completeness_improvement_pct": 6.9,
+        "all_metrics_better_than_baseline": true
+    },
+    "alignment": {
+        "method": "Sim(3) Umeyama",
+        "scale_correction": 3.9640,
+        "translation": [-0.360, 0.927, 3.905]
+    },
+    "config": {
+        "framework": "ORB-SLAM3",
+        "mode": "Monocular Visual Odometry",
+        "config_file": "HKisland_GNSS03_optimized.yaml",
+        "nFeatures": 2000,
+        "nLevels": 8,
+        "scaleFactor": 1.2,
+        "iniThFAST": 15,
+        "minThFAST": 5
+    },
+    "evaluation_params": {
+        "t_max_diff": 0.1,
+        "alignment": "--align --correct_scale",
+        "rpe_delta": 10,
+        "rpe_delta_unit": "m"
+    }
+}

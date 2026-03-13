@@ -1,0 +1,77 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters for HKisland_GNSS03 Dataset
+# Calibration from MARS-LVIG dataset
+# 
+# OPTIMIZED VERSION v2 - 优化版本
+# Changes from original:
+#   - nFeatures: 1500 -> 3000 (大幅增加特征点，高分辨率图像可支撑)
+#   - scaleFactor: 1.2 -> 1.15 (更细腻的金字塔缩放，提高多尺度匹配精度)
+#   - nLevels: 8 -> 10 (更多金字塔层级，配合更小scaleFactor保持尺度覆盖范围)
+#   - iniThFAST: 20 -> 12 (进一步降低初始阈值，提取更多角点)
+#   - minThFAST: 7 -> 3 (进一步降低最小阈值，确保低对比度区域也能提取特征)
+#--------------------------------------------------------------------------------------------
+Camera.type: "PinHole"
+
+# Camera calibration and distortion parameters (OpenCV) 
+# Using HK_GNSS_calibration parameters
+Camera.fx: 1444.43
+Camera.fy: 1444.34
+Camera.cx: 1179.50
+Camera.cy: 1044.90
+
+Camera.k1: -0.0560
+Camera.k2: 0.1180
+Camera.p1: 0.00122
+Camera.p2: 0.00064
+Camera.k3: -0.0627
+
+# Camera resolution
+Camera.width: 2448
+Camera.height: 2048
+
+# Camera frames per second 
+Camera.fps: 10.0
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if grayscale)
+Camera.RGB: 0
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters (OPTIMIZED)
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+# [OPTIMIZED v2] 1500 -> 3000: 大幅增加特征点，2448x2048高分辨率可支撑，提高位姿估计鲁棒性
+ORBextractor.nFeatures: 3000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid
+# [OPTIMIZED v2] 1.2 -> 1.15: 更细腻的层间缩放，提高特征匹配精度
+ORBextractor.scaleFactor: 1.15
+
+# ORB Extractor: Number of levels in the scale pyramid
+# [OPTIMIZED v2] 8 -> 10: 配合scaleFactor=1.15，保持尺度覆盖范围(1.15^10≈4.05 vs 1.2^8≈4.30)
+ORBextractor.nLevels: 10
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# You can lower these values if your images have low contrast
+# [OPTIMIZED v2] 20 -> 12: 进一步降低初始阈值，在低对比度区域提取更多角点
+ORBextractor.iniThFAST: 12
+# [OPTIMIZED v2] 7 -> 3: 进一步降低最小阈值，确保水面/阴影等区域不丢失特征
+ORBextractor.minThFAST: 3
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0
