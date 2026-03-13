@@ -371,7 +371,8 @@ Rotation drift rate:        114.3831 deg/100m
 
 ### Trajectory Comparison
 
-![Trajectory Evaluation](figures/trajectory_evaluation.png)
+<img width="2400" height="2400" alt="trajectory_evaluation" src="https://github.com/user-attachments/assets/6b04afb6-d41a-4140-baad-b242d2383467" />
+
 
 This figure is generated from the same inputs used for evaluation (`ground_truth.txt` and `CameraTrajectory.txt`) and includes:
 
@@ -540,4 +541,5 @@ evo_rpe tum ground_truth.txt CameraTrajectory.txt \
 Jan 2026
 
 </div>
+
 
